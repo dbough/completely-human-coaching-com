@@ -39,7 +39,7 @@ body {
 .resource-info { flex: 1; min-width: 0; }
 
 .resource-name {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-size: 1rem;
   font-weight: 600;
   color: var(--ink);
@@ -63,12 +63,12 @@ body {
   background: var(--bark);
   text-decoration: none;
   padding: 0.6rem 1.25rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   transition: background 0.15s;
 }
 
 .resource-link:hover {
-  background: var(--soil);
+  background: var(--accent-hi);
   color: #fff;
 }
 
@@ -94,13 +94,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--font);
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
   background: none;
   border: 1.5px solid var(--sand);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 0.45rem 0.75rem;
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s;
@@ -113,8 +113,8 @@ body {
 }
 
 .copy-link-btn.copied {
-  color: #2d5a2d;
-  border-color: #b8d8b8;
+  color: #9fd8a6;
+  border-color: #2f4a33;
 }
 
 .copy-link-btn svg {

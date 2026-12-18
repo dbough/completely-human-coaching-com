@@ -57,15 +57,10 @@
 
 .hero-photo-frame {
   position: relative;
-}
-
-.hero-photo-frame::before {
-  content: "";
-  position: absolute;
-  inset: 5%;
-  background: var(--warm-off);
   border-radius: 50%;
-  z-index: 0;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border), 0 0 0 10px var(--bg), 0 0 0 11px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .hero-photo img {
@@ -87,7 +82,7 @@
 
 .hero-photo-name {
   display: block;
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-weight: 600;
   font-size: 1rem;
   color: var(--ink);
@@ -99,7 +94,7 @@
   color: var(--muted);
   margin-top: 0.15rem;
   text-decoration: none;
-  border-bottom: 1px dotted var(--sand);
+  border-bottom: 1px dotted var(--text-dim);
   transition: color 0.2s, border-color 0.2s;
 }
 
@@ -126,7 +121,7 @@
   color: #fff;
   text-decoration: none;
   padding: 0.85rem 2rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -134,7 +129,7 @@
 }
 
 .cta-button:hover {
-  background-color: var(--soil);
+  background-color: var(--accent-hi);
   color: #fff;
 }
 
@@ -294,12 +289,12 @@
 
 .form-group input,
 .form-group textarea {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--font);
   font-size: 1rem;
   color: var(--ink);
   background-color: var(--cream);
   border: 1px solid var(--sand);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 0.75rem 1rem;
   width: 100%;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -311,7 +306,7 @@
 .form-group textarea:focus {
   outline: none;
   border-color: var(--clay);
-  box-shadow: 0 0 0 3px rgba(43, 69, 98, 0.18);
+  box-shadow: 0 0 0 3px var(--accent-tint);
 }
 
 .form-group textarea {
@@ -330,9 +325,9 @@
   background-color: var(--bark);
   color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 0.9rem 2rem;
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--font);
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
@@ -342,7 +337,7 @@
 }
 
 .form-submit:hover {
-  background-color: var(--soil);
+  background-color: var(--accent-hi);
 }
 
 /* ============================================
@@ -357,7 +352,7 @@
 }
 
 .footer-links a {
-  color: var(--sand);
+  color: var(--text-dim);
   text-decoration: none;
   font-size: 0.85rem;
   opacity: 0.7;
@@ -366,7 +361,7 @@
 
 .footer-links a:hover {
   opacity: 1;
-  color: var(--cream);
+  color: var(--accent);
 }
 
 /* ============================================

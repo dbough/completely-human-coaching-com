@@ -8,54 +8,95 @@
 }
 
 :root {
-  --cream:    #faf9f7;
-  --warm-off: #eeebe6;
-  --sand:     #d6d1c8;
-  --clay:     #2b4562;
-  --bark:     #1c2f45;
-  --ember:    #b6422b;
-  --soil:     #332a25;
-  --ink:      #181310;
-  --muted:    #6b655d;
+  /* Completely Human brand tokens (from becompletelyhuman.com).
+     Dark warm near-black, white headings, warm-gray body, ONE accent: Ember. */
+  --bg:        #121110;
+  --surface:   #1c1a18;
+  --surface-2: #242120;
+  --border:    #2e2a27;
+  --heading:   #ffffff;
+  --text:      #b8b1a9;
+  --text-dim:  #8f8880;
+  --accent:    #ff7a3d;
+  --accent-hi: #ff9563;
+  --on-accent: #ffffff;
+  --accent-tint: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 22%, transparent);
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius:    16px;
+  --radius-sm: 10px;
+
+  /* Legacy names, mapped onto the new palette so page styles keep working. */
+  --cream:    var(--bg);
+  --warm-off: var(--surface);
+  --sand:     var(--border);
+  --clay:     var(--accent);
+  --bark:     var(--accent);
+  --ember:    var(--accent);
+  --soil:     var(--text);
+  --ink:      var(--heading);
+  --muted:    var(--text-dim);
   --max-w:    680px;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: 'Instrument Sans', sans-serif;
-  background-color: var(--cream);
-  color: var(--ink);
-  font-size: 17px;
-  line-height: 1.7;
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* ============================================
    TYPOGRAPHY
 ============================================ */
-h1, h2, h3 {
-  font-family: 'Lora', serif;
-  font-weight: 600;
-  line-height: 1.25;
+h1, h2, h3, h4 {
+  font-family: var(--font);
+  color: var(--heading);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-h1 { font-size: clamp(2rem, 5vw, 3rem); }
-h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); letter-spacing: -0.035em; text-wrap: wrap; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
 
 p {
-  color: var(--soil);
+  color: var(--text);
+  text-wrap: pretty;
 }
 
+strong { color: var(--heading); }
+
 a {
-  color: var(--bark);
+  color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--clay);
+  color: var(--accent-hi);
 }
 
 /* ============================================
@@ -77,16 +118,16 @@ section {
   height: 3px;
   margin: 0 auto;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--bark), var(--ember));
-  opacity: 0.85;
+  background: var(--accent);
+  opacity: 0.9;
 }
 
 .section-label {
   font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--clay);
-  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-weight: 700;
   margin-bottom: 1rem;
 }
 
@@ -94,16 +135,19 @@ section {
    HEADER / NAV
 ============================================ */
 header {
-  background-color: var(--cream);
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid var(--sand);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 0 1.5rem;
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 100;
 }
 
 header .inner {
-  max-width: var(--max-w);
+  max-width: 1120px;
+  min-height: 68px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -113,56 +157,73 @@ header .inner {
 }
 
 .site-name {
-  font-family: 'Lora', serif;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--soil);
+  font-family: var(--font);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--heading);
   text-decoration: none;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
+}
+
+.site-name:hover {
+  color: var(--heading);
 }
 
 .site-logo {
-  height: 30px;
-  width: auto;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
 }
 
-.site-name-divider {
-  width: 1px;
-  height: 1.1em;
-  background-color: var(--sand);
+/* Plain Inter, "Human" in Ember, same as becompletelyhuman.com */
+.wordmark {
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.wordmark-accent {
+  color: var(--accent);
+}
+
+.wordmark-sub {
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.02em;
 }
 
 nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: clamp(0.75rem, 3vw, 1.75rem);
 }
 
 nav a {
-  font-size: 0.9rem;
-  color: var(--muted);
+  font-size: 0.95rem;
+  color: var(--text);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s;
 }
 
 nav a:hover {
-  color: var(--bark);
+  color: var(--heading);
 }
 
 nav a.nav-cta {
-  color: var(--bark);
-  border: 1.5px solid var(--bark);
-  border-radius: 4px;
-  padding: 0.25rem 0.75rem;
+  color: var(--heading);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.95rem;
+  font-weight: 700;
+  font-size: 0.9rem;
 }
 
 nav a.nav-cta:hover {
-  background: var(--bark);
-  color: var(--cream);
+  background: var(--accent-tint);
+  color: var(--heading);
 }
 
 .nav-toggle {
@@ -173,7 +234,7 @@ nav a.nav-cta:hover {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 4px;
+  padding: 9px;
   flex-shrink: 0;
 }
 
@@ -181,7 +242,7 @@ nav a.nav-cta:hover {
   display: block;
   width: 22px;
   height: 2px;
-  background-color: var(--soil);
+  background-color: var(--text);
   border-radius: 2px;
   transition: transform 0.22s ease, opacity 0.22s ease;
 }
@@ -202,62 +263,74 @@ nav a.nav-cta:hover {
    FOOTER
 ============================================ */
 footer {
-  background-color: var(--soil);
-  color: var(--sand);
-  padding: 2.5rem 1.5rem;
+  background-color: var(--bg);
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 2.25rem 1.5rem;
   text-align: center;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 
 footer .footer-inner {
   max-width: var(--max-w);
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 footer .footer-name {
-  font-family: 'Lora', serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   font-size: 1rem;
-  color: var(--cream);
-  margin-bottom: 0.5rem;
+  color: var(--heading);
+  margin-bottom: 0.25rem;
+}
+
+footer .footer-name span {
+  color: var(--accent);
 }
 
 footer p {
-  color: var(--sand);
-  opacity: 0.75;
+  color: var(--text-dim);
 }
 
 footer p a {
-  color: var(--sand);
+  color: var(--text);
   text-decoration: none;
-  opacity: 0.7;
-  transition: opacity 0.2s;
+  transition: color 0.2s;
 }
 
 footer p a:hover {
-  opacity: 1;
-  color: var(--cream);
+  color: var(--accent);
 }
 
 /* ============================================
    CTA BUTTON
 ============================================ */
 .cta-button {
-  display: inline-block;
-  background-color: var(--bark);
-  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  background-color: var(--accent);
+  color: var(--on-accent);
   text-decoration: none;
-  padding: 0.85rem 2rem;
-  border-radius: 4px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  transition: background-color 0.2s;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, transform 0.15s ease;
   margin-top: 0.5rem;
 }
 
 .cta-button:hover {
-  background-color: var(--soil);
-  color: #fff;
+  background-color: var(--accent-hi);
+  color: var(--on-accent);
+  transform: translateY(-1px);
 }
 
 @media (max-width: 520px) {
@@ -299,9 +372,10 @@ footer p a:hover {
 }
 
 .price-current {
-  font-family: 'Lora', serif;
-  font-size: 1.3rem;
-  font-weight: 600;
+  font-family: var(--font);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
@@ -320,7 +394,7 @@ footer p a:hover {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(24, 19, 16, 0.5);
+  background: rgba(0, 0, 0, 0.65);
   z-index: 200;
   padding: 1.5rem;
   overflow-y: auto;
@@ -333,8 +407,9 @@ footer p a:hover {
 }
 
 .modal {
-  background: var(--cream);
-  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   max-width: 480px;
   width: 100%;
   padding: 2rem;
@@ -395,7 +470,17 @@ footer p a:hover {
 /* ============================================
    RESPONSIVE
 ============================================ */
+@media (max-width: 380px) {
+  .wordmark-sub {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
+  .site-name {
+    font-size: 1.05rem;
+  }
+
   .nav-toggle {
     display: flex;
   }
@@ -404,10 +489,11 @@ footer p a:hover {
     display: none;
     width: 100%;
     flex-direction: column;
+    align-items: stretch;
     gap: 0;
     padding: 0.5rem 0 0.25rem;
     border-top: 1px solid var(--sand);
-    margin-top: 0.5rem;
+    margin: 0 0 0.25rem;
   }
 
   nav.is-open {
@@ -415,8 +501,8 @@ footer p a:hover {
   }
 
   nav a {
-    padding: 0.65rem 0;
-    font-size: 0.95rem;
+    padding: 0.85rem 0;
+    font-size: 1.05rem;
     border-bottom: 1px solid var(--sand);
   }
 
@@ -428,12 +514,13 @@ footer p a:hover {
     border: none;
     border-bottom: 1px solid var(--sand);
     border-radius: 0;
-    padding: 0.65rem 0;
+    padding: 0.85rem 0;
+    font-size: 1.05rem;
   }
 
   nav a.nav-cta:hover {
     background: none;
-    color: var(--bark);
+    color: var(--accent);
   }
 }
 
@@ -441,4 +528,25 @@ footer p a:hover {
   section {
     padding: 3.5rem 0;
   }
+}
+
+/* ============================================
+   HERO GLOW (soft Ember light behind heroes)
+============================================ */
+#hero {
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto;
+  height: 120%;
+  background: radial-gradient(closest-side, var(--accent-glow), transparent 70%);
+  pointer-events: none;
+}
+
+#hero > * {
+  position: relative;
 }

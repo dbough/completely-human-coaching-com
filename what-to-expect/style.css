@@ -90,7 +90,7 @@ section p:last-child {
 }
 
 .wte-quotes li {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-style: italic;
   color: var(--bark);
   font-size: 1.05rem;
@@ -108,7 +108,7 @@ section p:last-child {
 }
 
 .wte-phase-name {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-weight: 600;
   color: var(--bark);
   font-size: 1.05rem;
@@ -137,7 +137,7 @@ section p:last-child {
 }
 
 .wte-isnt-list strong {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   color: var(--bark);
 }
 
@@ -145,7 +145,7 @@ section p:last-child {
    PULL STATEMENT
 ============================================ */
 .wte-pull {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-style: italic;
   font-size: 1.2rem;
   color: var(--bark);
@@ -173,7 +173,7 @@ section p:last-child {
 .wte-faq-item summary {
   cursor: pointer;
   list-style: none;
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-weight: 600;
   color: var(--ink);
   font-size: 1.05rem;

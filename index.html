@@ -210,9 +210,9 @@ og_image: "https://completelyhumancoaching.com/og-image.png"
               if (res.ok) {
                 form.reset();
                 status.textContent = "Got it — I'll be in touch soon. Thanks for reaching out.";
-                status.style.background = '#f0f7f0';
-                status.style.color = '#2d5a2d';
-                status.style.border = '1px solid #b8d8b8';
+                status.style.background = '#18261a';
+                status.style.color = '#9fd8a6';
+                status.style.border = '1px solid #2f4a33';
                 btn.style.display = 'none';
               } else {
                 return res.json().then(function (data) {
@@ -222,9 +222,9 @@ og_image: "https://completelyhumancoaching.com/og-image.png"
             })
             .catch(function (err) {
               status.textContent = "Something went wrong — please try again or email me directly.";
-              status.style.background = '#fdf0f0';
-              status.style.color = '#7a2020';
-              status.style.border = '1px solid #e8c0c0';
+              status.style.background = '#2c1a17';
+              status.style.color = '#ffb4a3';
+              status.style.border = '1px solid #5a2d25';
               btn.disabled = false;
               btn.textContent = 'Send it →';
             })

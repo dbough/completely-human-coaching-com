@@ -36,19 +36,21 @@ Pages are HTML files with YAML front matter. Shared structure lives in `_layouts
 
 ## Design system
 
-All colors are CSS custom properties on `:root`:
+The look matches becompletelyhuman.com (branch `design/becompletelyhuman-look`): dark warm near-black background, white headings, warm-gray body text, and ONE accent, Ember `#ff7a3d`. No second accent color, no gradients other than the soft Ember glow behind heroes.
+
+Brand tokens live on `:root` in `shared.css`:
 
 | Token | Use |
 |---|---|
-| `--cream` / `--warm-off` | Section backgrounds |
-| `--ink` / `--soil` | Headings / body text |
-| `--bark` | Links, buttons, accents (denim navy) |
-| `--clay` | Section labels, list markers (denim navy, lighter) |
-| `--ember` | Decorative-only warm terracotta accent (divider motif, hero photo backdrop) — never used for text |
-| `--muted` | Secondary text |
-| `--sand` | Borders, dividers |
+| `--bg` / `--surface` / `--surface-2` | Page background / alternating sections and cards / hover |
+| `--border` | Borders, dividers |
+| `--heading` | Headings (white) |
+| `--text` / `--text-dim` | Body text / secondary and small print |
+| `--accent` / `--accent-hi` / `--on-accent` | Ember: links, buttons, labels / hover / text on Ember |
 
-Fonts: **Lora** (serif, headings) + **Instrument Sans** (sans-serif, body) via Google Fonts. Max content width: `680px` (`--max-w`).
+The old token names (`--cream`, `--warm-off`, `--sand`, `--clay`, `--bark`, `--ember`, `--soil`, `--ink`, `--muted`) still exist and map onto the new ones, so page stylesheets keep working. Use the new names in new code.
+
+Font: **Inter** (headings 800 weight with tight letter-spacing). Header wordmark: "Completely" white, "Human" Ember, "Coaching" in body gray. Logo mark: `logo-mark.svg` (header) and `logo-large.svg`, copied from becompletelyhuman.com; favicon is `favicon.ico`. Never redraw or recolor the mark. Buttons: Ember with white text, 10px radius. Max content width: `680px` (`--max-w`).
 
 ## Voice and tone
 

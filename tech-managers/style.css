@@ -5,7 +5,7 @@
 ============================================ */
 .section-label {
   display: block;
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-size: clamp(2.1rem, 5.5vw, 3rem);
   font-weight: 600;
   line-height: 1.1;
@@ -26,7 +26,7 @@
 }
 
 section:not(#hero) h2 {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-size: clamp(1.15rem, 2.6vw, 1.4rem);
   font-weight: 400;
   line-height: 1.45;
@@ -39,10 +39,8 @@ section:not(#hero) h2 {
 ============================================ */
 #hero {
   padding: 3.5rem 0 4.5rem;
-  background:
-    radial-gradient(circle at 85% 10%, rgba(182, 66, 43, 0.22), transparent 45%),
-    var(--bark);
-  color: var(--cream);
+  background: var(--bg);
+  color: var(--text);
 }
 
 .hero-container {
@@ -81,9 +79,9 @@ section:not(#hero) h2 {
   white-space: nowrap;
   margin: 0.12em 0 0 -0.28em;
   padding: 0.02em 0.28em 0.08em;
-  background-color: var(--cream);
-  color: var(--bark);
-  border-radius: 6px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-sm);
 }
 
 .hl-text {
@@ -98,7 +96,7 @@ section:not(#hero) h2 {
 }
 
 #hero .subhead {
-  color: var(--sand);
+  color: var(--text);
   font-size: 1.4rem;
   max-width: 560px;
   line-height: 1.6;
@@ -117,18 +115,18 @@ section:not(#hero) h2 {
 }
 
 .cta-light {
-  background-color: var(--cream);
-  color: var(--bark);
+  background-color: var(--accent);
+  color: var(--on-accent);
   font-weight: 600;
 }
 
 .cta-light:hover {
-  background-color: #fff;
-  color: var(--bark);
+  background-color: var(--accent-hi);
+  color: var(--on-accent);
 }
 
 .hero-secondary {
-  color: var(--cream);
+  color: var(--text);
   font-size: 0.95rem;
 }
 
@@ -145,15 +143,10 @@ section:not(#hero) h2 {
 
 .hero-photo-frame {
   position: relative;
-}
-
-.hero-photo-frame::before {
-  content: "";
-  position: absolute;
-  inset: 4%;
-  background: var(--cream);
   border-radius: 50%;
-  z-index: 0;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border), 0 0 0 10px var(--bg), 0 0 0 11px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .hero-photo img {
@@ -175,7 +168,7 @@ section:not(#hero) h2 {
 
 .hero-photo-name {
   display: block;
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-weight: 600;
   font-size: 1rem;
   color: #fff;
@@ -184,7 +177,7 @@ section:not(#hero) h2 {
 .hero-photo-title {
   display: inline-block;
   font-size: 0.85rem;
-  color: var(--sand);
+  color: var(--text-dim);
   margin-top: 0.15rem;
 }
 
@@ -209,7 +202,7 @@ section:not(#hero) h2 {
 
 .hero-linkedin {
   display: inline-flex;
-  color: var(--sand);
+  color: var(--text-dim);
   transition: color 0.2s;
 }
 
@@ -228,9 +221,9 @@ section:not(#hero) h2 {
 }
 
 .pillar {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-top: 4px solid var(--ember);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: 6px;
   padding: 1.5rem 1.5rem 1.6rem;
   transition: transform 0.2s, background-color 0.2s;
@@ -238,12 +231,13 @@ section:not(#hero) h2 {
 
 .pillar:hover {
   transform: translateY(-3px);
-  background: rgba(255, 255, 255, 0.11);
+  background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
 }
 
 .pillar-icon {
   display: block;
-  color: var(--sand);
+  color: var(--accent);
   margin-bottom: 0.9rem;
 }
 
@@ -254,7 +248,7 @@ section:not(#hero) h2 {
 }
 
 .pillar p {
-  color: var(--sand);
+  color: var(--text-dim);
   font-size: 0.98rem;
   line-height: 1.55;
 }
@@ -275,8 +269,9 @@ section:not(#hero) h2 {
 }
 
 .role-chips li {
-  background: var(--bark);
-  color: #fff;
+  background: var(--accent-tint);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--heading);
   font-size: 0.92rem;
   font-weight: 500;
   padding: 0.45rem 1rem;
@@ -284,7 +279,7 @@ section:not(#hero) h2 {
 }
 
 .who-lead {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-size: 1.15rem;
   color: var(--ink);
   margin-bottom: 1rem;
@@ -300,7 +295,7 @@ section:not(#hero) h2 {
 .trigger-grid li {
   background: var(--warm-off);
   border-left: 4px solid var(--bark);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 1rem 1.15rem;
   color: var(--soil);
   line-height: 1.5;
@@ -323,7 +318,7 @@ section:not(#hero) h2 {
 }
 
 .problem-quote {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-size: clamp(1.4rem, 3.4vw, 1.75rem);
   font-weight: 600;
   line-height: 1.3;
@@ -340,11 +335,12 @@ section:not(#hero) h2 {
   margin-top: 1rem;
   padding-top: 2rem;
   border-top: 1px solid var(--sand);
-  font-family: 'Lora', serif;
-  font-style: italic;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  line-height: 1.35;
-  color: var(--bark);
+  font-family: var(--font);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.4rem, 3.6vw, 1.8rem);
+  line-height: 1.3;
+  color: var(--heading);
 }
 
 /* ============================================
@@ -405,7 +401,8 @@ section:not(#hero) h2 {
    OFFER
 ============================================ */
 #offer {
-  background-color: var(--bark);
+  background-color: var(--surface);
+  border-block: 1px solid var(--border);
 }
 
 #offer .section-label {
@@ -413,18 +410,20 @@ section:not(#hero) h2 {
 }
 
 section#offer h2 {
-  color: var(--sand);
+  color: var(--text);
 }
 
 .offering-card {
-  background-color: var(--cream);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  background-image: radial-gradient(circle at 50% 0%, var(--accent-tint), transparent 60%);
   border-radius: 8px;
   padding: 2rem;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
 .offering-name {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-size: 2.25rem;
   font-weight: 600;
   line-height: 1.15;
@@ -474,12 +473,12 @@ section#offer h2 {
   text-align: center;
   background: color-mix(in srgb, var(--sand) 40%, transparent);
   border-top: 3px solid var(--ember);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .offering-duration strong {
   display: block;
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-size: 3rem;
   font-weight: 700;
   line-height: 1.1;
@@ -532,7 +531,7 @@ section#offer h2 {
   margin: 1.75rem 0;
   padding: 1rem 1.25rem;
   background-color: var(--warm-off);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 0.95rem;
   line-height: 1.65;
 }
@@ -564,11 +563,14 @@ section#offer h2 {
 
 .pull-quote {
   margin: 2rem 0;
-  font-family: 'Lora', serif;
-  font-style: italic;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  line-height: 1.35;
-  color: var(--bark);
+  font-family: var(--font);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.4rem, 3.6vw, 1.8rem);
+  line-height: 1.3;
+  color: var(--heading);
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--accent);
 }
 
 /* ============================================
@@ -625,12 +627,12 @@ section#offer h2 {
 
 .form-group input,
 .form-group textarea {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--font);
   font-size: 1rem;
   color: var(--ink);
   background-color: var(--cream);
   border: 1px solid var(--sand);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 0.75rem 1rem;
   width: 100%;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -642,7 +644,7 @@ section#offer h2 {
 .form-group textarea:focus {
   outline: none;
   border-color: var(--clay);
-  box-shadow: 0 0 0 3px rgba(43, 69, 98, 0.18);
+  box-shadow: 0 0 0 3px var(--accent-tint);
 }
 
 .form-group textarea {
@@ -655,9 +657,9 @@ section#offer h2 {
   background-color: var(--bark);
   color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 0.9rem 2rem;
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--font);
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
@@ -667,7 +669,7 @@ section#offer h2 {
 }
 
 .form-submit:hover {
-  background-color: var(--soil);
+  background-color: var(--accent-hi);
 }
 
 .form-submit:disabled {
@@ -678,19 +680,19 @@ section#offer h2 {
 .form-status {
   font-size: 0.95rem;
   padding: 0.75rem 1rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .form-status.is-success {
-  background: #f0f7f0;
-  color: #2d5a2d;
-  border: 1px solid #b8d8b8;
+  background: #18261a;
+  color: #9fd8a6;
+  border: 1px solid #2f4a33;
 }
 
 .form-status.is-error {
-  background: #fdf0f0;
-  color: #7a2020;
-  border: 1px solid #e8c0c0;
+  background: #2c1a17;
+  color: #ffb4a3;
+  border: 1px solid #5a2d25;
 }
 
 /* ============================================
@@ -768,16 +770,8 @@ section#offer h2 {
 }
 
 /* ============================================
-   FOOTER (this page only: navy to match the page's dark sections)
-============================================ */
-footer {
-  background-color: var(--bark);
-}
-
-/* ============================================
-   HEADER (this page only: navy site name to match the page palette)
+   HEADER (landing page: the site name is not a link)
 ============================================ */
 .site-name {
-  color: var(--bark);
-  cursor: pointer;
+  cursor: default;
 }

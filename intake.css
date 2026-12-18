@@ -57,7 +57,7 @@
 }
 
 .form-section-heading {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-size: 1.2rem;
   font-weight: 600;
   color: var(--bark);
@@ -89,12 +89,12 @@
 
 .form-group input,
 .form-group textarea {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--font);
   font-size: 1rem;
   color: var(--ink);
   background-color: var(--cream);
   border: 1px solid var(--sand);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 0.75rem 1rem;
   width: 100%;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -106,7 +106,7 @@
 .form-group textarea:focus {
   outline: none;
   border-color: var(--clay);
-  box-shadow: 0 0 0 3px rgba(43, 69, 98, 0.18);
+  box-shadow: 0 0 0 3px var(--accent-tint);
 }
 
 .form-group textarea {
@@ -126,9 +126,9 @@
   background-color: var(--bark);
   color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 0.9rem 2rem;
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--font);
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
@@ -138,7 +138,7 @@
 }
 
 .form-submit:hover {
-  background-color: var(--soil);
+  background-color: var(--accent-hi);
 }
 
 .form-submit:disabled {
@@ -154,7 +154,7 @@
 #intake-status {
   font-size: 0.95rem;
   padding: 0.75rem 1rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   display: none;
 }
 
