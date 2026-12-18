@@ -50,7 +50,7 @@ Brand tokens live on `:root` in `shared.css`:
 
 The old token names (`--cream`, `--warm-off`, `--sand`, `--clay`, `--bark`, `--ember`, `--soil`, `--ink`, `--muted`) still exist and map onto the new ones, so page stylesheets keep working. Use the new names in new code.
 
-Font: **Inter** (headings 800 weight with tight letter-spacing). Header wordmark: "Completely" white, "Human" Ember, "Coaching" in body gray. Logo mark: `logo-mark.svg` (header) and `logo-large.svg`, copied from becompletelyhuman.com; favicon is `favicon.ico`. Never redraw or recolor the mark. Buttons: Ember with white text, 10px radius. Max content width: `680px` (`--max-w`).
+Font: **Inter** (headings 800 weight with tight letter-spacing). Header wordmark: "Completely" white, "Human" Ember, "Coaching" white (same as the footer). Logo mark: `logo-mark.svg` (header) and `logo-large.svg`, copied from becompletelyhuman.com; favicon is `favicon.ico`. Never redraw or recolor the mark. Buttons: Ember with white text, 10px radius. Max content width: `680px` (`--max-w`).
 
 ## Voice and tone
 

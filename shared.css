@@ -189,9 +189,7 @@ header .inner {
 }
 
 .wordmark-sub {
-  font-weight: 500;
-  color: var(--text);
-  letter-spacing: -0.02em;
+  color: var(--heading);
 }
 
 nav {
