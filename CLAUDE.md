@@ -17,7 +17,7 @@ Pages are HTML files with YAML front matter. Shared structure lives in `_layouts
 **Shared assets:**
 - `shared.css` — design tokens, reset, typography, header, footer, scroll reveal
 - `shared.js` — nav toggle + IntersectionObserver scroll reveal
-- `_layouts/default.html` — `<head>`, header HTML, footer HTML, grain SVG, shared asset links
+- `_layouts/default.html` — `<head>`, header HTML, footer HTML, shared asset links
 
 **Per-page assets** (CSS only, page-specific styles):
 - `index.css`, `intake.css`, `schedule/style.css`, `resources/style.css`
@@ -36,7 +36,7 @@ Pages are HTML files with YAML front matter. Shared structure lives in `_layouts
 
 ## Design system
 
-The look matches becompletelyhuman.com (branch `design/becompletelyhuman-look`): dark warm near-black background, white headings, warm-gray body text, and ONE accent, Ember `#ff7a3d`. No second accent color, no gradients other than the soft Ember glow behind heroes.
+The look matches becompletelyhuman.com: dark warm near-black background, white headings, warm-gray body text, and ONE accent, Ember `#ff7a3d`. No second accent color, no gradients other than the soft Ember glow behind heroes.
 
 Brand tokens live on `:root` in `shared.css`:
 
