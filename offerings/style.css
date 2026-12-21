@@ -36,10 +36,38 @@ body {
   margin-top: 4rem;
 }
 
-.offerings-section-note {
-  color: var(--muted);
+/* Typical engagement */
+.engagement {
+  margin-bottom: 3.5rem;
+}
+
+.engagement > p + p {
+  margin-top: 0.75rem;
+}
+
+.engagement-steps {
+  list-style: none;
+  margin: 2rem 0;
+}
+
+.engagement-steps li {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0;
+}
+
+.engagement-steps li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.engagement-when {
+  color: var(--accent);
   font-size: 0.9rem;
-  margin: -0.75rem 0 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.engagement-steps h3 {
+  margin-bottom: 0.5rem;
 }
 
 .offering-list {
@@ -84,12 +112,6 @@ body {
   color: var(--muted);
   line-height: 1.6;
   margin-bottom: 0.25rem;
-}
-
-.offering-per-session {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-top: -0.25rem;
 }
 
 .offering-ideal-label {
@@ -151,7 +173,7 @@ body {
 }
 
 /* ============================================
-   PACKAGE REQUEST MODAL
+   REQUEST MODAL
 ============================================ */
 .request-form {
   display: flex;
