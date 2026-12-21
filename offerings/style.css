@@ -36,19 +36,6 @@ body {
   margin-top: 4rem;
 }
 
-/* Typical engagement */
-.engagement {
-  margin-bottom: 3.5rem;
-}
-
-.engagement > p + p {
-  margin-top: 1rem;
-}
-
-.engagement .offering-request-btn {
-  margin-top: 1.75rem;
-}
-
 .offering-list {
   list-style: none;
   display: flex;
@@ -91,6 +78,10 @@ body {
   color: var(--muted);
   line-height: 1.6;
   margin-bottom: 0.25rem;
+}
+
+.offering-desc + .offering-desc {
+  margin-top: 0.75rem;
 }
 
 .offering-ideal-label {
