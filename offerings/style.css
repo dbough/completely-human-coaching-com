@@ -42,32 +42,11 @@ body {
 }
 
 .engagement > p + p {
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
-.engagement-steps {
-  list-style: none;
-  margin: 2rem 0;
-}
-
-.engagement-steps li {
-  border-top: 1px solid var(--border);
-  padding: 1.5rem 0;
-}
-
-.engagement-steps li:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
-.engagement-when {
-  color: var(--accent);
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-}
-
-.engagement-steps h3 {
-  margin-bottom: 0.5rem;
+.engagement .offering-request-btn {
+  margin-top: 1.75rem;
 }
 
 .offering-list {
